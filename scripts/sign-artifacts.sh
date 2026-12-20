@@ -25,11 +25,11 @@ for variant in "${VARIANT_ARRAY[@]}"; do
       echo "Signing ${file}..."
       cosign sign-blob \
         --yes \
-        --bundle "${file}.bundle" \
+        --bundle "${file}.sigstore.json" \
         "${file}"
     done < <(variant_files "${variant}" "${arch}")
   done
 done
 
 echo "✓ Signatures created:"
-ls -lh -- ./*.bundle
+ls -lh -- ./*.sigstore.json

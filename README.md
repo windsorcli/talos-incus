@@ -109,18 +109,18 @@ Releases are signed with [cosign](https://github.com/sigstore/cosign) using OIDC
    sudo mv cosign /usr/local/bin/
    ```
 
-2. Download the artifact and bundle file from the release. The commands below use the `default` variant. For `nocloud`, replace `talos-<arch>` with `talos-nocloud-<arch>` in each file name.
+2. Download the artifact and its `.sigstore.json` bundle from the release. The commands below use the `default` variant. For `nocloud`, replace `talos-<arch>` with `talos-nocloud-<arch>` in each file name.
 
 3. Verify metadata files:
    ```bash
    cosign verify-blob \
-     --bundle talos-amd64-incus.tar.xz.bundle \
+     --bundle talos-amd64-incus.tar.xz.sigstore.json \
      --certificate-identity-regexp '^https://github.com/windsorcli/talos-incus' \
      --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
      talos-amd64-incus.tar.xz
    
    cosign verify-blob \
-     --bundle talos-arm64-incus.tar.xz.bundle \
+     --bundle talos-arm64-incus.tar.xz.sigstore.json \
      --certificate-identity-regexp '^https://github.com/windsorcli/talos-incus' \
      --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
      talos-arm64-incus.tar.xz
@@ -129,13 +129,13 @@ Releases are signed with [cosign](https://github.com/sigstore/cosign) using OIDC
 4. Verify disk files:
    ```bash
    cosign verify-blob \
-     --bundle talos-amd64.qcow2.bundle \
+     --bundle talos-amd64.qcow2.sigstore.json \
      --certificate-identity-regexp '^https://github.com/windsorcli/talos-incus' \
      --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
      talos-amd64.qcow2
    
    cosign verify-blob \
-     --bundle talos-arm64.qcow2.bundle \
+     --bundle talos-arm64.qcow2.sigstore.json \
      --certificate-identity-regexp '^https://github.com/windsorcli/talos-incus' \
      --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
      talos-arm64.qcow2

@@ -26,11 +26,14 @@ for variant in "${VARIANT_ARRAY[@]}"; do
   missing=false
   for arch in "${ARCH_ARRAY[@]}"; do
     while read -r file; do
-      for name in "${file}" "${file}.bundle"; do
-        if ! grep -qxF "${name}" <<< "${ASSETS}"; then
-          missing=true
-        fi
-      done
+      # Releases cut before the rename carry a .bundle signature; accept it too.
+      if ! grep -qxF "${file}" <<< "${ASSETS}"; then
+        missing=true
+      fi
+      if ! grep -qxF "${file}.sigstore.json" <<< "${ASSETS}" \
+        && ! grep -qxF "${file}.bundle" <<< "${ASSETS}"; then
+        missing=true
+      fi
     done < <(variant_files "${variant}" "${arch}")
   done
   if [ "${missing}" = true ]; then
