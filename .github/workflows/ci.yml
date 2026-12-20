@@ -169,10 +169,12 @@ jobs:
         id: kv_namespace
         run: |
           NAMESPACE_NAME="windsorcli-dev-images"
-          NAMESPACE_ID=$(curl -s -X GET "https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/storage/kv/namespaces" \
+          RESPONSE_FILE="$(mktemp)"
+          curl -s -X GET "https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/storage/kv/namespaces" \
             -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
-            -H "Content-Type: application/json" | \
-            python3 -c "import sys, json; data=json.load(sys.stdin); ns=[n for n in data.get('result', []) if n.get('title') == '$NAMESPACE_NAME']; print(ns[0]['id'] if ns else '')" || echo "")
+            -H "Content-Type: application/json" \
+            -o "$RESPONSE_FILE" || true
+          NAMESPACE_ID=$(python3 -c "import sys, json; data=json.load(open(sys.argv[1])); ns=[n for n in data.get('result', []) if n.get('title') == sys.argv[2]]; print(ns[0]['id'] if ns else '')" "$RESPONSE_FILE" "$NAMESPACE_NAME" || echo "")
           
           if [ -z "$NAMESPACE_ID" ]; then
             echo "Error: KV namespace '$NAMESPACE_NAME' not found"
