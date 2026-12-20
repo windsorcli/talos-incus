@@ -25,7 +25,7 @@ done
 for variant in "${VARIANT_ARRAY[@]}"; do
   for arch in "${ARCH_ARRAY[@]}"; do
     while read -r file; do
-      RELEASE_FILES+=("${file}" "${file}.bundle")
+      RELEASE_FILES+=("${file}" "${file}.sigstore.json")
     done < <(variant_files "${variant}" "${arch}")
   done
 done
@@ -54,13 +54,13 @@ incus launch windsor:talos/${TALOS_VERSION}/amd64/nocloud my-nocloud-instance
 Verify metadata and disk files:
 \`\`\`bash
 cosign verify-blob \
-  --bundle talos-amd64-incus.tar.xz.bundle \
+  --bundle talos-amd64-incus.tar.xz.sigstore.json \
   --certificate-identity-regexp '^https://github.com/windsorcli/talos-incus' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   talos-amd64-incus.tar.xz
 
 cosign verify-blob \
-  --bundle talos-amd64.qcow2.bundle \
+  --bundle talos-amd64.qcow2.sigstore.json \
   --certificate-identity-regexp '^https://github.com/windsorcli/talos-incus' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
   talos-amd64.qcow2
