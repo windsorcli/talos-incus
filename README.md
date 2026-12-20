@@ -1,5 +1,7 @@
 # Talos OS Images for Incus
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/windsorcli/talos-incus/badge)](https://scorecard.dev/viewer/?uri=github.com/windsorcli/talos-incus)
+
 This repository automatically converts [Talos OS](https://www.talos.dev/) disk images into Incus-compatible virtual machine images. Talos is a minimal, immutable Linux distribution designed for Kubernetes, but its official releases don't include Incus/LXD-compatible formats.
 
 > **⚠️ Caution: Not an Authoritative Source**
